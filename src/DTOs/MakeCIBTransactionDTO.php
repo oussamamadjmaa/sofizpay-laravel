@@ -19,7 +19,7 @@ final class MakeCIBTransactionDTO
         public readonly ?string $returnUrl = null,
         public readonly ?string $webhookUrl = null,
         public readonly ?string $invoiceId = null,
-        public readonly ?string $memo = null,
+        public ?string $memo = null,
         public readonly ?string $language = null,
         public readonly string $redirect = 'no',
         public readonly bool $keepReturnUrl = false,
