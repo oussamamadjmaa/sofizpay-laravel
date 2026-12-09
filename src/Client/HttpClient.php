@@ -17,7 +17,9 @@ use OussamaMadjmaa\SofizPay\Exceptions\SofizPayRequestException;
 final class HttpClient
 {
     const SANDBOX_API_BASE_URL = 'https://sofizpay.com/sandbox';
+
     const LIVE_API_BASE_URL = 'https://sofizpay.com';
+
     protected string $apiBaseUrl;
 
     public function __construct(protected bool $sandbox)
@@ -29,20 +31,20 @@ final class HttpClient
 
     public function get(string $endpoint, array $data = []): Response
     {
-        return Http::get($this->apiBaseUrl . $endpoint, $data)
+        return Http::get($this->apiBaseUrl.$endpoint, $data)
             ->throw($this->throwCallback(...));
     }
 
     public function post(string $endpoint, array $data = []): Response
     {
-        return Http::post($this->apiBaseUrl . $endpoint, $data)
+        return Http::post($this->apiBaseUrl.$endpoint, $data)
             ->throw($this->throwCallback(...));
     }
 
     public function getWithBody(string $endpoint, array $data = [], bool $forceLive = false): Response
     {
         return Http::withBody(json_encode($data), 'application/json')
-            ->get(($forceLive ? self::LIVE_API_BASE_URL : $this->apiBaseUrl) . $endpoint)
+            ->get(($forceLive ? self::LIVE_API_BASE_URL : $this->apiBaseUrl).$endpoint)
             ->throw($this->throwCallback(...));
     }
 
@@ -80,18 +82,18 @@ final class HttpClient
     private function setupServiceOperationFakeResponses(): void
     {
         Http::fake([
-            $this->apiBaseUrl . '/services/operation_post' => [
+            $this->apiBaseUrl.'/services/operation_post' => [
                 'status' => 'success',
                 'message' => 'Operation submitted successfully (Sandbox)',
                 'operation_id' => Str::uuid()->toString(),
                 'transaction_id' => Str::uuid()->toString(),
                 'transaction_status' => 'confirmed',
             ],
-            $this->apiBaseUrl . '/services/operation-detail/INVALID_OPERATION_ID*' => Http::response([
+            $this->apiBaseUrl.'/services/operation-detail/INVALID_OPERATION_ID*' => Http::response([
                 'status' => 'error',
                 'message' => 'Operation not found',
             ], 404),
-            $this->apiBaseUrl . '/services/operation-detail/*' => [
+            $this->apiBaseUrl.'/services/operation-detail/*' => [
                 'status' => 'success',
                 'data' => [
                     'id' => 'YOUR_OPERATION_ID',
@@ -108,7 +110,7 @@ final class HttpClient
                     'transaction_logs' => [],
                 ],
             ],
-            $this->apiBaseUrl . '/services/operation-history*' => [
+            $this->apiBaseUrl.'/services/operation-history*' => [
                 'status' => 'success',
                 'data' => [
                     'operations' => [
@@ -125,11 +127,11 @@ final class HttpClient
                             'updated_at' => '2024-01-15T10:35:00Z',
                         ],
                     ],
-                    "pagination" => [
-                        "total_count" => 1,
-                        "limit" => 10,
-                        "offset" => 0,
-                        "has_more" => false
+                    'pagination' => [
+                        'total_count' => 1,
+                        'limit' => 10,
+                        'offset' => 0,
+                        'has_more' => false,
                     ],
                 ],
             ],
@@ -144,17 +146,17 @@ final class HttpClient
     private function setupTestingResponses(): void
     {
         Http::fake([
-            $this->apiBaseUrl . '/make-cib-transaction/' => [
+            $this->apiBaseUrl.'/make-cib-transaction/' => [
                 'success' => true,
                 'transaction_id' => Str::uuid()->toString(),
                 'cib_transaction_id' => Str::uuid()->toString(),
-                'payment_url' => 'https://sofizpay.com/sandbox/pay/' . Str::uuid()->toString(),
+                'payment_url' => 'https://sofizpay.com/sandbox/pay/'.Str::uuid()->toString(),
                 'amount' => 0,
                 'status' => 'pending',
                 'more_info_url' => 'https://sofizpay.com/sandbox/info',
                 'cib_response' => [],
             ],
-            $this->apiBaseUrl . '/cib-transaction-check/*' => [
+            $this->apiBaseUrl.'/cib-transaction-check/*' => [
                 'order_number' => 'SANDBOX_ORDER_NUMBER',
                 'orderStatus' => 2,
                 'errorCode' => 0,
@@ -165,7 +167,7 @@ final class HttpClient
                 'destination_account' => 'SANDBOX_ACCOUNT',
                 'Amount' => 0,
             ],
-            self::LIVE_API_BASE_URL . '/services/get_products/' => [
+            self::LIVE_API_BASE_URL.'/services/get_products/' => [
                 'status' => 'success',
                 'count' => 3,
                 'products' => [
@@ -182,7 +184,7 @@ final class HttpClient
                         'price' => '1185.81',
                     ],
                 ],
-            ]
+            ],
         ]);
     }
 }

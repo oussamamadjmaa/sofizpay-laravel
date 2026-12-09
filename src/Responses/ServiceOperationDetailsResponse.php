@@ -22,8 +22,7 @@ final class ServiceOperationDetailsResponse
         public string $updatedAt,
         public array $blockchainTransactions,
         public array $transactionLogs
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {
@@ -57,7 +56,7 @@ final class ServiceOperationDetailsResponse
             'created_at' => $this->createdAt,
             'updated_at' => $this->updatedAt,
             'blockchain_transactions' => $this->blockchainTransactions,
-            'transaction_logs' => $this->transactionLogs
+            'transaction_logs' => $this->transactionLogs,
         ];
     }
 }

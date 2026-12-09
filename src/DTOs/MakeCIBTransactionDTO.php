@@ -25,7 +25,7 @@ final class MakeCIBTransactionDTO
         public readonly bool $keepReturnUrl = false,
         public readonly ?string $account = null,
     ) {
-        if (!is_null($this->memo)) {
+        if (! is_null($this->memo)) {
             $this->memo = Str::of($this->memo)->limit(28)->toString();
         }
     }
@@ -80,6 +80,6 @@ final class MakeCIBTransactionDTO
             'memo' => $this->memo,
             'redirect' => $this->redirect,
             'keep_return_url' => $this->keepReturnUrl,
-        ], fn ($value) => !is_null($value));
+        ], fn ($value) => ! is_null($value));
     }
 }

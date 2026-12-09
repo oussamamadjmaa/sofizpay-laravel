@@ -19,7 +19,7 @@ function makeCibDto(): MakeCIBTransactionDTO
 }
 
 it('checks the status of a CIB transaction', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $response = $sofizpay->cibTransaction()->check('SANDBOX_ORDER_NUMBER');
 
@@ -34,7 +34,7 @@ it('throws a SofizPayRequestException carrying the failed response', function ()
         ], 422),
     ]);
 
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
     $cibTransaction = $sofizpay->cibTransaction();
 
     try {

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace OussamaMadjmaa\SofizPay;
 
 use OussamaMadjmaa\SofizPay\Client\HttpClient;
-use OussamaMadjmaa\SofizPay\Endpoints\ServiceOperation;
 use OussamaMadjmaa\SofizPay\Endpoints\CIBTransaction;
+use OussamaMadjmaa\SofizPay\Endpoints\ServiceOperation;
 
 /**
  * Entry point for SofizPay CIB transactions and service operations.
@@ -14,7 +14,9 @@ use OussamaMadjmaa\SofizPay\Endpoints\CIBTransaction;
 final class SofizPay
 {
     protected string $encryptedSK;
+
     protected bool $sandbox;
+
     protected HttpClient $httpClient;
 
     public function __construct()

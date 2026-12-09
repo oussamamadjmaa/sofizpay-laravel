@@ -19,8 +19,7 @@ final class MakeCIBTransactionResponse
         public string $moreInfoUrl,
         public string $webhookUrl,
         public array $cibResponse
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {

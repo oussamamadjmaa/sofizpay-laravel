@@ -7,14 +7,14 @@ use OussamaMadjmaa\SofizPay\DTOs\PhoneRechargeDTO;
 use OussamaMadjmaa\SofizPay\Enums\BillPaymentOperator;
 use OussamaMadjmaa\SofizPay\Enums\GameRechargeOperator;
 use OussamaMadjmaa\SofizPay\Exceptions\SofizPayRequestException;
-use OussamaMadjmaa\SofizPay\SofizPay;
 use OussamaMadjmaa\SofizPay\Responses\PerformServiceOperationResponse;
 use OussamaMadjmaa\SofizPay\Responses\ProductsResponse;
 use OussamaMadjmaa\SofizPay\Responses\ServiceOperationDetailsResponse;
 use OussamaMadjmaa\SofizPay\Responses\ServiceOperationHistoryResponse;
+use OussamaMadjmaa\SofizPay\SofizPay;
 
 it('performs a phone recharge via its DTO', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $dto = new PhoneRechargeDTO(phone: '0555123456', amount: 500, offer: 'prepaid');
 
@@ -25,7 +25,7 @@ it('performs a phone recharge via its DTO', function () {
 });
 
 it('performs an internet recharge via its DTO', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $dto = new InternetRechargeDTO(phone: '021123456', amount: 2000);
 
@@ -35,7 +35,7 @@ it('performs an internet recharge via its DTO', function () {
 });
 
 it('performs a game recharge via its DTO', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $dto = new GameRechargeDTO(amount: 1000, operator: GameRechargeOperator::FREEFIRE, playerId: 'player-1234', offer: '110');
 
@@ -45,7 +45,7 @@ it('performs a game recharge via its DTO', function () {
 });
 
 it('performs a bill payment via its DTO', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $dto = new BillPaymentDTO(amount: 3200, operator: BillPaymentOperator::SONELGAZ, bill: '123456789012', customerId: '00458712');
 
@@ -55,7 +55,7 @@ it('performs a bill payment via its DTO', function () {
 });
 
 it('performs a service operation', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $data = [
         'phone' => '0512345678',
@@ -71,7 +71,7 @@ it('performs a service operation', function () {
 });
 
 it('gets service operation details', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $response = $sofizpay->serviceOperation()->details('YOUR_OPERATION_ID');
 
@@ -80,13 +80,13 @@ it('gets service operation details', function () {
 });
 
 it('throws an exception for invalid service operation details', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $sofizpay->serviceOperation()->details('INVALID_OPERATION_ID');
 })->throws(SofizPayRequestException::class);
 
 it('gets service operations history', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $response = $sofizpay->serviceOperation()->history();
 
@@ -98,7 +98,7 @@ it('gets service operations history', function () {
 });
 
 it('gets products', function () {
-    $sofizpay = new SofizPay();
+    $sofizpay = new SofizPay;
 
     $response = $sofizpay->serviceOperation()->getProducts();
 

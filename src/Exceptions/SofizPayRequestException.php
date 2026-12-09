@@ -34,8 +34,6 @@ final class SofizPayRequestException extends RuntimeException
 
     /**
      * The raw response body returned by the API, if any.
-     *
-     * @return string|null
      */
     public function body(): ?string
     {

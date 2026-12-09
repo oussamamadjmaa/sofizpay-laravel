@@ -1,0 +1,8 @@
+{
+    "laravel-pint.enable": true,
+    "laravel-pint.executablePath": "./vendor/bin/pint",
+    "[php]": {
+        "editor.defaultFormatter": "open-southeners.laravel-pint",
+        "editor.formatOnSave": true
+    }
+}

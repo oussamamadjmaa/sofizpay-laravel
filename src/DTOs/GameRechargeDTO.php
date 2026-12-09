@@ -33,7 +33,7 @@ final class GameRechargeDTO
     {
         $operator = $data['operator'];
 
-        if (!$operator instanceof GameRechargeOperator) {
+        if (! $operator instanceof GameRechargeOperator) {
             $operator = GameRechargeOperator::from($operator);
         }
 

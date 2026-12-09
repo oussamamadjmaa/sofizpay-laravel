@@ -15,9 +15,7 @@ use OussamaMadjmaa\SofizPay\Responses\MakeCIBTransactionResponse;
  */
 final class CIBTransaction
 {
-    public function __construct(protected HttpClient $httpClient)
-    {
-    }
+    public function __construct(protected HttpClient $httpClient) {}
 
     /**
      * Make a CIB transaction.

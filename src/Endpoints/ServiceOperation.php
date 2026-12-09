@@ -10,8 +10,8 @@ use OussamaMadjmaa\SofizPay\DTOs\GameRechargeDTO;
 use OussamaMadjmaa\SofizPay\DTOs\InternetRechargeDTO;
 use OussamaMadjmaa\SofizPay\DTOs\PhoneRechargeDTO;
 use OussamaMadjmaa\SofizPay\Exceptions\SofizPayRequestException;
-use OussamaMadjmaa\SofizPay\Responses\ProductsResponse;
 use OussamaMadjmaa\SofizPay\Responses\PerformServiceOperationResponse;
+use OussamaMadjmaa\SofizPay\Responses\ProductsResponse;
 use OussamaMadjmaa\SofizPay\Responses\ServiceOperationDetailsResponse;
 use OussamaMadjmaa\SofizPay\Responses\ServiceOperationHistoryResponse;
 
@@ -20,9 +20,7 @@ use OussamaMadjmaa\SofizPay\Responses\ServiceOperationHistoryResponse;
  */
 final class ServiceOperation
 {
-    public function __construct(protected HttpClient $httpClient, protected string $encryptedSK)
-    {
-    }
+    public function __construct(protected HttpClient $httpClient, protected string $encryptedSK) {}
 
     /**
      * Perform a phone recharge operation.
@@ -67,7 +65,8 @@ final class ServiceOperation
     /**
      * Perform a service operation with the given data.
      *
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
+     *
      * @throws SofizPayRequestException
      */
     public function perform(array $data): PerformServiceOperationResponse
@@ -96,7 +95,7 @@ final class ServiceOperation
 
         $data = $response->json('data');
 
-        if (!$data) {
+        if (! $data) {
             throw new SofizPayRequestException('Failed to retrieve operation details: '.$response->json('message', 'Missing data'), $response);
         }
 

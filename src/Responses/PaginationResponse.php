@@ -14,8 +14,7 @@ final class PaginationResponse
         public int $limit,
         public int $offset,
         public bool $hasMore,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {

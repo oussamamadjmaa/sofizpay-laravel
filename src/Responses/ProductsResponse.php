@@ -10,14 +10,13 @@ namespace OussamaMadjmaa\SofizPay\Responses;
 final class ProductsResponse
 {
     /**
-     * @param array<int, array{name: string, price: string}> $products
+     * @param  array<int, array{name: string, price: string}>  $products
      */
     public function __construct(
         public string $status,
         public int $count,
         public array $products = [],
-    ) {
-    }
+    ) {}
 
     /**
      * @param array{

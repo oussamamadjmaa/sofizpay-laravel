@@ -23,8 +23,7 @@ final class CheckCIBTransactionResponse
         public string $respCode,
         public string $destinationAccount,
         public float $amount
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {
@@ -68,7 +67,7 @@ final class CheckCIBTransactionResponse
 
     public function isFailed(): bool
     {
-        return !is_null($this->errorCode) && $this->errorCode !== 0;
+        return ! is_null($this->errorCode) && $this->errorCode !== 0;
     }
 
     public function isCancelled(): bool

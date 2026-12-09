@@ -10,13 +10,12 @@ namespace OussamaMadjmaa\SofizPay\Responses;
 final class ServiceOperationHistoryResponse
 {
     /**
-     * @param array<int, ServiceOperationDetailsResponse> $operations
+     * @param  array<int, ServiceOperationDetailsResponse>  $operations
      */
     public function __construct(
         public array $operations,
         public PaginationResponse $pagination,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {

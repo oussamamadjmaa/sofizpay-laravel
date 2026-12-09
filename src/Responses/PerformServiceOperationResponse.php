@@ -15,8 +15,7 @@ final class PerformServiceOperationResponse
         public string $operationId,
         public string $transactionId,
         public string $transactionStatus,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $data): self
     {

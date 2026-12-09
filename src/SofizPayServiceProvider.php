@@ -30,7 +30,7 @@ final class SofizPayServiceProvider extends ServiceProvider
             __DIR__.'/../config/sofizpay.php', 'sofizpay'
         );
 
-        $this->app->singleton('sofizpay', fn () => new SofizPay());
+        $this->app->singleton('sofizpay', fn () => new SofizPay);
 
         $this->app->alias('sofizpay', SofizPay::class);
     }

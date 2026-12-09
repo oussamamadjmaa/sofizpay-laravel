@@ -45,7 +45,7 @@ final class BillPaymentDTO
     {
         $operator = $data['operator'];
 
-        if (!$operator instanceof BillPaymentOperator) {
+        if (! $operator instanceof BillPaymentOperator) {
             $operator = BillPaymentOperator::from($operator);
         }
 
