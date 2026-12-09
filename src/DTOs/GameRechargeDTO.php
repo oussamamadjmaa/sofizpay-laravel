@@ -13,7 +13,7 @@ final class GameRechargeDTO
 {
     public function __construct(
         public readonly float $amount,
-        public readonly GameRechargeOperator $operator,
+        public readonly string|GameRechargeOperator $operator,
         public readonly string $playerId,
         public readonly string $offer,
 
@@ -34,7 +34,7 @@ final class GameRechargeDTO
         $operator = $data['operator'];
 
         if (! $operator instanceof GameRechargeOperator) {
-            $operator = GameRechargeOperator::from($operator);
+            $operator = GameRechargeOperator::tryFrom($operator) ?? $operator;
         }
 
         return new self(
@@ -49,7 +49,9 @@ final class GameRechargeDTO
     {
         return [
             'amount' => $this->amount,
-            'operator' => $this->operator->value,
+            'operator' => $this->operator instanceof GameRechargeOperator
+                ? $this->operator->value
+                : $this->operator,
             'playerId' => $this->playerId,
             'offer' => $this->offer,
         ];

@@ -11,5 +11,6 @@ enum BillPaymentOperator: string
 {
     case ADE = 'ade';
     case SONELGAZ = 'sonelgaz';
-    case ALGERIE_TELECOM = 'algerie_telecom';
+    case ALGERIE_TELECOM = 'AT';
+    case SEAAL = 'seaal';
 }

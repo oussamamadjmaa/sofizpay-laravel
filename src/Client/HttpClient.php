@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace OussamaMadjmaa\SofizPay\Client;
 
+use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use OussamaMadjmaa\SofizPay\Exceptions\SofizPayRequestException;
+use OussamaMadjmaa\SofizPay\Helpers\Encryption;
 
 /**
  * Sends requests to the SofizPay API and normalizes failed HTTP responses.
@@ -19,6 +21,7 @@ final class HttpClient
     const SANDBOX_API_BASE_URL = 'https://sofizpay.com/sandbox';
 
     const LIVE_API_BASE_URL = 'https://sofizpay.com';
+    const EPAY_API_BASE_URL = 'https://epay.sofizpay.com/api';
 
     protected string $apiBaseUrl;
 
@@ -38,6 +41,16 @@ final class HttpClient
     public function post(string $endpoint, array $data = []): Response
     {
         return Http::post($this->apiBaseUrl.$endpoint, $data)
+            ->throw($this->throwCallback(...));
+    }
+
+    public function postToEpay(string $endpoint, array $data = []): Response
+    {
+        if (isset($data['encrypted_sk'])) {
+            $data['encrypted_sk'] = Encryption::encryptSofizPaySkIfNeeded($data['encrypted_sk']);
+        }
+
+        return Http::post(self::EPAY_API_BASE_URL.$endpoint, $data)
             ->throw($this->throwCallback(...));
     }
 
@@ -82,6 +95,27 @@ final class HttpClient
     private function setupServiceOperationFakeResponses(): void
     {
         Http::fake([
+            self::EPAY_API_BASE_URL.'/operations/fetch/idoom/' => [
+                'numFact' => '',
+                'montant' => '645.00',
+                'ncli' => 'sandbox-id',
+                'nd' => '021000000',
+            ],
+            self::EPAY_API_BASE_URL.'/operations/fetch/*' => [
+                'bills' => [[
+                    'value' => '000000000000',
+                    'label' => '[1500.00 DZD] [000000000000]',
+                    'amount' => 1500.00,
+                    'bill_number' => '000000000000',
+                    'customer_num' => '00000000000',
+                    'ebb' => '000',
+                    'isIdoom' => false,
+                ]],
+                'customer_num' => '00000000000',
+            ],
+            self::EPAY_API_BASE_URL.'/operations/facture-data/' => [
+                'status' => 'success',
+            ],
             $this->apiBaseUrl.'/services/operation_post' => [
                 'status' => 'success',
                 'message' => 'Operation submitted successfully (Sandbox)',
@@ -167,24 +201,32 @@ final class HttpClient
                 'destination_account' => 'SANDBOX_ACCOUNT',
                 'Amount' => 0,
             ],
-            self::LIVE_API_BASE_URL.'/services/get_products/' => [
-                'status' => 'success',
-                'count' => 3,
-                'products' => [
-                    [
-                        'name' => 'PUBG 1320 UC',
-                        'price' => '4743.24',
+            self::LIVE_API_BASE_URL.'/services/get_products/' => function (Request $request) {
+                if ($request->data()['search'] ?? '') {
+                    return Http::response([
+                        'status' => 'success',
+                        'count' => 1,
+                        'products' => [
+                            [
+                                'name' => 'PUBG 325 UC',
+                                'price' => '1294.27',
+                                'operator' => 'pubg',
+                                'offer' => 'G2PUBG325',
+                            ],
+                        ],
+                    ]);
+                }
+
+                return Http::response([
+                    'status' => 'success',
+                    'count' => 3,
+                    'products' => [
+                        ['name' => 'PUBG'],
+                        ['name' => 'Free Fire'],
+                        ['name' => 'Steam Global'],
                     ],
-                    [
-                        'name' => 'PUBG 1800 UC',
-                        'price' => '5929.05',
-                    ],
-                    [
-                        'name' => 'PUBG 325 UC',
-                        'price' => '1185.81',
-                    ],
-                ],
-            ],
+                ]);
+            },
         ]);
     }
 }

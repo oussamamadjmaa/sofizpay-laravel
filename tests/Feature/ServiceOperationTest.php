@@ -105,5 +105,18 @@ it('gets products', function () {
     expect($response)->toBeInstanceOf(ProductsResponse::class);
     expect($response->status)->toBe('success');
     expect($response->count)->toBeGreaterThan(0);
-    expect($response->products[0])->toHaveKeys(['name', 'price']);
+    expect($response->products[0])->toBe(['name' => 'PUBG']);
+});
+
+it('gets the catalog operator and offer when searching products', function () {
+    $sofizpay = new SofizPay;
+
+    $response = $sofizpay->serviceOperation()->getProducts(search: 'PUBG');
+
+    expect($response->products[0])->toMatchArray([
+        'name' => 'PUBG 325 UC',
+        'price' => '1294.27',
+        'operator' => 'pubg',
+        'offer' => 'G2PUBG325',
+    ]);
 });

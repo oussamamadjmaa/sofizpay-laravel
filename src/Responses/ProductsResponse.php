@@ -10,7 +10,7 @@ namespace OussamaMadjmaa\SofizPay\Responses;
 final class ProductsResponse
 {
     /**
-     * @param  array<int, array{name: string, price: string}>  $products
+     * @param  array<int, array{name: string, price?: string, operator?: string, offer?: string}>  $products
      */
     public function __construct(
         public string $status,
@@ -22,7 +22,7 @@ final class ProductsResponse
      * @param array{
      *     status: string,
      *     count: int,
-     *     products: array{ name: string, price: string }[]
+     *     products: array{ name: string, price?: string, operator?: string, offer?: string }[]
      * } $data
      */
     public static function fromArray(array $data): self

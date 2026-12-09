@@ -6,10 +6,11 @@ namespace OussamaMadjmaa\SofizPay;
 
 use OussamaMadjmaa\SofizPay\Client\HttpClient;
 use OussamaMadjmaa\SofizPay\Endpoints\CIBTransaction;
+use OussamaMadjmaa\SofizPay\Endpoints\EPay;
 use OussamaMadjmaa\SofizPay\Endpoints\ServiceOperation;
 
 /**
- * Entry point for SofizPay CIB transactions and service operations.
+ * Entry point for SofizPay CIB transactions, EPay, and service operations.
  */
 final class SofizPay
 {
@@ -35,6 +36,11 @@ final class SofizPay
     public function serviceOperation(): ServiceOperation
     {
         return new ServiceOperation($this->httpClient, $this->encryptedSK);
+    }
+
+    public function ePay(): EPay
+    {
+        return new EPay($this->httpClient, $this->encryptedSK);
     }
 
     public function isSandbox(): bool
