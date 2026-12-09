@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
  */
 final class CheckCIBTransactionResponse
 {
+    const ORDER_STATUS_PAID = 2;
+
     public function __construct(
         public string $orderNumber,
         public ?int $orderStatus,
@@ -56,7 +58,7 @@ final class CheckCIBTransactionResponse
 
     public function isPaid(): bool
     {
-        return $this->orderStatus === 2 && $this->errorCode === 0;
+        return $this->orderStatus === self::ORDER_STATUS_PAID && $this->errorCode === 0;
     }
 
     public function isPending(): bool

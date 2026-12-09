@@ -17,6 +17,7 @@ final class MakeCIBTransactionResponse
         public float $amount,
         public string $status,
         public string $moreInfoUrl,
+        public string $webhookUrl,
         public array $cibResponse
     ) {
     }
@@ -31,6 +32,7 @@ final class MakeCIBTransactionResponse
             amount: (float) ($data['amount'] ?? 0),
             status: (string) ($data['status'] ?? ''),
             moreInfoUrl: (string) ($data['more_info_url'] ?? ''),
+            webhookUrl: (string) ($data['webhook_url'] ?? ''),
             cibResponse: $data['cib_response'] ?? []
         );
     }
@@ -45,6 +47,7 @@ final class MakeCIBTransactionResponse
             'amount' => $this->amount,
             'status' => $this->status,
             'more_info_url' => $this->moreInfoUrl,
+            'webhook_url' => $this->webhookUrl,
             'cib_response' => $this->cibResponse,
         ];
     }
