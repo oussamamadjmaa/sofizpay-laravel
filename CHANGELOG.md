@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [2.0.1] - 2026-12-09
+
+### Documentation
+
+- Updated the README with EPay bill lookup usage and clarified which endpoint
+  APIs use DTOs/typed responses versus provider-specific arrays.
+
 ## [2.0.0] - 2026-12-09
 
 ### Breaking changes
