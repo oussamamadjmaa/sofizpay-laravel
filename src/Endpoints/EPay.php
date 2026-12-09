@@ -23,10 +23,10 @@ final class EPay
     /**
      * Fetch bill data for a provider.
      *
-     * @param array<string, mixed> $data Provider-specific lookup fields.
+     * @param  array<string, mixed>  $data  Provider-specific lookup fields.
      * @return array<string, mixed> The raw JSON response body.
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      * @throws SofizPayRequestException
      */
     public function fetch(BillPaymentLookupService $service, array $data): array
@@ -37,10 +37,10 @@ final class EPay
     /**
      * Save provider metadata before submitting a bill payment.
      *
-     * @param array<string, mixed> $data Provider-specific metadata fields.
+     * @param  array<string, mixed>  $data  Provider-specific metadata fields.
      * @return array<string, mixed> The undocumented JSON response body.
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      * @throws SofizPayRequestException
      */
     public function saveBillPaymentData(array $data): array
@@ -51,7 +51,7 @@ final class EPay
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
     private function postJson(string $endpoint, array $data): array
@@ -60,7 +60,7 @@ final class EPay
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     private function post(string $endpoint, array $data): Response
     {

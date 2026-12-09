@@ -21,6 +21,7 @@ final class HttpClient
     const SANDBOX_API_BASE_URL = 'https://sofizpay.com/sandbox';
 
     const LIVE_API_BASE_URL = 'https://sofizpay.com';
+
     const EPAY_API_BASE_URL = 'https://epay.sofizpay.com/api';
 
     protected string $apiBaseUrl;

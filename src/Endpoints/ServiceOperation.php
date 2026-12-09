@@ -127,5 +127,4 @@ final class ServiceOperation
 
         return ProductsResponse::fromArray($response->json());
     }
-
 }
