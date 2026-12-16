@@ -96,24 +96,6 @@ final class HttpClient
     private function setupServiceOperationFakeResponses(): void
     {
         Http::fake([
-            self::EPAY_API_BASE_URL.'/operations/fetch/idoom/' => [
-                'numFact' => '',
-                'montant' => '645.00',
-                'ncli' => 'sandbox-id',
-                'nd' => '021000000',
-            ],
-            self::EPAY_API_BASE_URL.'/operations/fetch/*' => [
-                'bills' => [[
-                    'value' => '000000000000',
-                    'label' => '[1500.00 DZD] [000000000000]',
-                    'amount' => 1500.00,
-                    'bill_number' => '000000000000',
-                    'customer_num' => '00000000000',
-                    'ebb' => '000',
-                    'isIdoom' => false,
-                ]],
-                'customer_num' => '00000000000',
-            ],
             self::EPAY_API_BASE_URL.'/operations/facture-data/' => [
                 'status' => 'success',
             ],

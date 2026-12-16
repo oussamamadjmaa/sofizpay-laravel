@@ -11,30 +11,28 @@ use OussamaMadjmaa\SofizPay\Enums\BillPaymentOperator;
  */
 final class BillPaymentDTO
 {
-    public string $offer;
-
     public function __construct(
         public readonly float $amount,
         public readonly BillPaymentOperator $operator,
         public readonly string $bill,
+        public ?string $offer = null,
 
         // Sonelgaz
-        public readonly ?string $customerId = null,
         public readonly ?string $ebb = null,
-
-        // Algérie Télécom
-        public readonly ?string $phone = null,
 
         // ADE
         public readonly ?string $cPaiement = null,
 
-        // Algérie Télécom and SEAAL
+        // AT / SEAAL
+        public readonly ?string $phone = null,
         public readonly ?string $memo = null,
 
     ) {
-        $this->offer = $this->operator === BillPaymentOperator::SEAAL
+        if (empty($offer)) {
+            $this->offer = $this->operator === BillPaymentOperator::SEAAL
             ? 'SEAAL'
             : $this->operator->value;
+        }
     }
 
     /**
@@ -43,12 +41,12 @@ final class BillPaymentDTO
      * @param array{
      *     amount: float,
      *     operator: string|BillPaymentOperator,
+     *     offer?: string,
      *     bill: string,
-     *     customerId?: string,
      *     ebb?: string,
-     *     phone?: string,
      *     cPaiement?: string,
      *     c_paiement?: string,
+     *     phone?: string,
      *     memo?: string
      * } $data
      */
@@ -63,11 +61,11 @@ final class BillPaymentDTO
         return new self(
             amount: $data['amount'],
             operator: $operator,
+            offer: $data['offer'] ?? null,
             bill: $data['bill'],
-            customerId: $data['customerId'] ?? null,
             ebb: $data['ebb'] ?? null,
-            phone: $data['phone'] ?? null,
             cPaiement: $data['cPaiement'] ?? $data['c_paiement'] ?? null,
+            phone: $data['phone'] ?? null,
             memo: $data['memo'] ?? null,
         );
     }
@@ -78,13 +76,9 @@ final class BillPaymentDTO
             'amount' => $this->amount,
             'operator' => $this->operator->value,
             'bill' => $this->bill,
-            'customerId' => $this->customerId,
             'ebb' => $this->ebb,
-            'phone' => $this->phone,
             'c_paiement' => $this->cPaiement,
-            'bill_number' => $this->operator === BillPaymentOperator::ALGERIE_TELECOM
-                ? $this->bill
-                : null,
+            'phone' => $this->phone,
             'memo' => $this->memo ?? (
                 in_array($this->operator, [BillPaymentOperator::ALGERIE_TELECOM, BillPaymentOperator::SEAAL], true)
                     ? '00:'.$this->bill

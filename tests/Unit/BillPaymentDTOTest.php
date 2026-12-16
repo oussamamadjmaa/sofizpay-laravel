@@ -8,14 +8,12 @@ it('serialises the operator to its scalar value and includes the offer', functio
         amount: 3200,
         operator: BillPaymentOperator::SONELGAZ,
         bill: '123456789012',
-        customerId: '00458712',
     );
 
     expect($dto->toArray())->toBe([
         'amount' => (float) 3200,
         'operator' => 'sonelgaz',
         'bill' => '123456789012',
-        'customerId' => '00458712',
         'offer' => 'sonelgaz',
     ]);
 });
@@ -43,7 +41,6 @@ it('includes the Algérie Télécom settlement fields', function () {
         'operator' => 'AT',
         'bill' => '021000000',
         'phone' => '021000000',
-        'bill_number' => '021000000',
         'memo' => '00:021000000',
         'montant' => 645.0,
         'offer' => 'AT',
@@ -55,7 +52,6 @@ it('includes the ADE and SEAAL payment fields when supplied', function () {
         amount: 2500,
         operator: BillPaymentOperator::ADE,
         bill: '0000000000',
-        customerId: '0000000000',
         cPaiement: '0000000000',
     );
     $seaal = new BillPaymentDTO(

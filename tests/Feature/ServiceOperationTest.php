@@ -47,7 +47,7 @@ it('performs a game recharge via its DTO', function () {
 it('performs a bill payment via its DTO', function () {
     $sofizpay = new SofizPay;
 
-    $dto = new BillPaymentDTO(amount: 3200, operator: BillPaymentOperator::SONELGAZ, bill: '123456789012', customerId: '00458712');
+    $dto = new BillPaymentDTO(amount: 3200, operator: BillPaymentOperator::SONELGAZ, bill: '123456789012');
 
     $response = $sofizpay->serviceOperation()->performBillPayment($dto);
 

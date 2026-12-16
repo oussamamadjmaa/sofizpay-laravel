@@ -14,16 +14,12 @@ use OussamaMadjmaa\SofizPay\Endpoints\ServiceOperation;
  */
 final class SofizPay
 {
-    protected string $encryptedSK;
-
-    protected bool $sandbox;
-
     protected HttpClient $httpClient;
 
-    public function __construct()
+    public function __construct(protected ?string $encryptedSK = null, protected ?bool $sandbox = null)
     {
-        $this->encryptedSK = (string) config('sofizpay.encrypted_sk', '');
-        $this->sandbox = (bool) config('sofizpay.sandbox', true);
+        $this->encryptedSK = $encryptedSK ?? ((string) config('sofizpay.encrypted_sk', ''));
+        $this->sandbox = $sandbox ?? ((bool) config('sofizpay.sandbox', true));
 
         $this->httpClient = new HttpClient($this->sandbox);
     }
@@ -48,14 +44,18 @@ final class SofizPay
         return $this->sandbox;
     }
 
-    public function setEncryptedSK(string $encryptedSK): void
+    public function setEncryptedSK(string $encryptedSK): self
     {
         $this->encryptedSK = $encryptedSK;
+
+        return $this;
     }
 
-    public function setSandbox(bool $sandbox): void
+    public function setSandbox(bool $sandbox): self
     {
         $this->sandbox = $sandbox;
         $this->httpClient = new HttpClient($sandbox);
+
+        return $this;
     }
 }
